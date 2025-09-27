@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a Game</title>
+</head>
+<body>
+    <h1>Add a New Game!</h1>
+    <form action="/games" method="POST">
+        <label for="title">Title: </label>
+        <input type="text" name="title" id="title" />
+
+        <label for="console">Console: </label>
+        <select name="console" id="console-select">
+            <option value="">--Please choose a console--</option>
+            <option value="playstation">PlayStation 5</option>
+            <option value="xbox">Xbox Series X/S</option>
+            <option value="switch">Switch 2</option>
+            <option value="pc">PC</option>
+            <option value="other">Other</option>
+        </select>
+
+        <label for="completeInBox">Complete in Box?</label>
+        <input type="checkbox" name="completeInBox" id="completeInBox" />
+
+        <button type="submit">Add Game</button>
+    </form>
+</body>
+</html>
