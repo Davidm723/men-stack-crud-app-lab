@@ -2,6 +2,8 @@ const express = require('express');
 const dotenv = require('dotenv');
 dotenv.config();
 const mongoose = require('mongoose');
+const methodOverride = require('method-override');
+const morgan = require('morgan');
 
 const app = express();
 
@@ -14,18 +16,55 @@ mongoose.connection.on("connected", () => {
 const Game = require('./models/game');
 
 app.use(express.urlencoded({extended: false}));
+app.use(methodOverride('_method'));
+app.use(morgan('dev'));
 
 app.get('/', async (req, res) => {
     res.render('index.ejs');
+});
+
+app.get('/games', async (req, res) => {
+    const allGames = await Game.find();
+    res.render('games/index.ejs', {games: allGames});
 });
 
 app.get('/games/new', (req, res) => {
     res.render('games/new.ejs');
 });
 
+app.get('/games/:gameId', async (req, res) => {
+    const foundGame = await Game.findById(req.params.gameId);
+    res.render('games/show.ejs', {game: foundGame});
+});
+
 app.post('/games', async (req, res) => {
-    console.log(req.body);
-    res.redirect('/games/new');
+    if (req.body.completeInBox === 'on'){
+        req.body.completeInBox = true;
+    } else {
+        req.body.completeInBox = false;
+    }
+    await Game.create(req.body);
+    res.redirect('/games');
+});
+
+app.delete('/games/:gameId', async (req, res) => {
+    await Game.findByIdAndDelete(req.params.gameId);
+    res.redirect('/games');
+});
+
+app.get('/games/:gameId/edit', async (req, res) => {
+    const foundGame = await Game.findById(req.params.gameId);
+    res.render('games/edit.ejs', {game: foundGame});
+});
+
+app.put('/games/:gameId', async (req, res) => {
+    if (req.body.completeInBox === 'on') {
+        req.body.completeInBox = true;
+    } else {
+        req.body.completeInBox = false;
+    }
+    await Game.findByIdAndUpdate(req.params.gameId);
+    res.redirect(`/games/${req.params.gameId}`);
 });
 
 app.listen(3000, () => {

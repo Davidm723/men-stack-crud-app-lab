@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= game.title %>
+    </title>
+</head>
+
+<body>
+    <h1>
+        <%= game.title %>
+    </h1>
+    <p>Console: <%= game.console %>
+    </p>
+    <% if (game.completeInBox) { %>
+        <p>Complete in Box</p>
+        <% } else { %>
+            <p>Digital Edition</p>
+            <% } %>
+            <form action="/games/<%=game._id%>?_method=DELETE" method="POST">
+                <button type="submit">Delete <%= game.title %></button>
+            </form>
+            <a href="/games/<%= game._id %>/edit">Edit <%= game.title %></a>
+            <a href="/games/">Back to Collection</a>
+</body>
+
+</html>
